@@ -14,18 +14,18 @@ def test_healthcheck():
 def test_public_endpoints():
     convo_id = "test_convo"
 
-    data = {"data": {
+    data = {
         "name": "John doe",
         "loan_amount": 100,
         "status": "approved"
-    }}
+    }
 
     response = client.post(f"/v1/conversations/{convo_id}/public-data", json=data)
     assert response.status_code == 200
 
     result = response.json()
     assert result["convo_id"] == convo_id
-    assert result["data"] == data["data"]
+    assert result["data"] == data
 
     response = client.get(f"/v1/conversations/{convo_id}/public-data")
     assert response.status_code == 200
@@ -34,20 +34,20 @@ def test_public_endpoints():
 def test_api_merge():
     convo_id = "test_convo1"
 
-    data1 = {"data": {
+    data1 = {
         "foo": "bar",
         "k2": {"sk3": 15, "sk4": None},
         "k3": [1, 2, 3, "foo"]
-    }}
+    }
 
     response = client.post(f"/v1/conversations/{convo_id}/public-data", json=data1)
     assert response.status_code == 200
 
-    data2 = {"data": {
+    data2 = {
         "k2": {"sk4": "val4", "sk5": 42},
         "k3": None,
         "k10": "val10"
-    }}
+    }
 
     response = client.post(f"/v1/conversations/{convo_id}/public-data", json=data2)
     assert response.status_code == 200
@@ -72,10 +72,10 @@ def test_nonexistent_get():
 def test_delete():
     convo_id = "test_convo2"
 
-    data = {"data": {
+    data = {
         "foo": "bar",
-        }
     }
+
     client.post(f"/v1/conversations/{convo_id}/public-data", json=data)
     response = client.delete(f"/v1/conversations/{convo_id}/public-data")
     assert response.status_code == 200
@@ -86,13 +86,13 @@ def test_delete():
 def test_private_and_public():
     convo_id = "test_convo3"
 
-    public_data = {"data": {
+    public_data = {
         "foo": "bar"
-    }}
+    }
 
-    private_data = {"data": {
+    private_data = {
         "phone": "14241241"
-    }}
+    }
 
     client.post(f"/v1/conversations/{convo_id}/public-data", json=public_data)
     client.post(f"/v1/conversations/{convo_id}/private-data", json=private_data)
@@ -100,9 +100,9 @@ def test_private_and_public():
     public_response = client.get(f"/v1/conversations/{convo_id}/public-data")
     private_response = client.get(f"/v1/conversations/{convo_id}/private-data")
 
-    assert public_response.json()["data"] == public_data["data"]
-    assert private_response.json()["data"] == private_data["data"]
-    assert public_response.json()["data"] != private_response.json()["data"]
+    assert public_response.json()["data"] == public_data
+    assert private_response.json()["data"] == private_data
+    assert public_response.json()["data"] != private_response.json()
 
 def test_header():
     headers = {"aplm-correlation-id": "test-correlation"}
