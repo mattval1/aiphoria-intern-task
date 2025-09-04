@@ -7,7 +7,7 @@ router = APIRouter()
 store = MemoryStore()
 
 # Public data management
-@router.get("/v1/conversations/{conversation_id}/public-data")
+@router.get("/v1/conversations/{convo_id}/public-data")
 async def get_public_data(convo_id: str, aplm_correlation_id: Optional[str] = Header(None)):
     data = store.get_public_data(convo_id)
 
@@ -16,13 +16,13 @@ async def get_public_data(convo_id: str, aplm_correlation_id: Optional[str] = He
 
     return DataResponse(convo_id=convo_id, data=data)
 
-@router.post("/v1/conversations/{conversation_id}/public-data")
+@router.post("/v1/conversations/{convo_id}/public-data")
 async def update_public_data(convo_id: str, data: DataRequest, aplm_correlation_id: Optional[str] = Header(None)):
     merged_data = store.update_public_data(convo_id, data.data)
 
     return DataResponse(convo_id=convo_id, data=merged_data)
 
-@router.delete("/v1/conversations/{conversation_id}/public-data")
+@router.delete("/v1/conversations/{convo_id}/public-data")
 async def delete_public_data(convo_id: str, aplm_correlation_id: Optional[str] = Header(None)):
     delete = store.delete_public_data(convo_id)
 
@@ -32,7 +32,7 @@ async def delete_public_data(convo_id: str, aplm_correlation_id: Optional[str] =
     return {"message": "Conversation data deleted"}
 
 #Private data management
-@router.get("/v1/conversations/{conversation_id}/private-data")
+@router.get("/v1/conversations/{convo_id}/private-data")
 async def get_private_data(convo_id: str, aplm_correlation_id: Optional[str] = Header(None)):
     data = store.get_private_data(convo_id)
 
@@ -41,13 +41,13 @@ async def get_private_data(convo_id: str, aplm_correlation_id: Optional[str] = H
 
     return DataResponse(convo_id=convo_id, data=data)
 
-@router.post("/v1/conversations/{conversation_id}/private-data")
+@router.post("/v1/conversations/{convo_id}/private-data")
 async def update_private_data(convo_id: str, data: DataRequest, aplm_correlation_id: Optional[str] = Header(None)):
     merged_data = store.update_private_data(convo_id, data.data)
 
     return DataResponse(convo_id=convo_id, data=merged_data)
 
-@router.delete("/v1/conversations/{conversation_id}/private-data")
+@router.delete("/v1/conversations/{convo_id}/private-data")
 async def delete_private_data(convo_id: str, aplm_correlation_id: Optional[str] = Header(None)):
     delete = store.delete_private_data(convo_id)
 

@@ -4,8 +4,6 @@ from app.storage.memory_store import MemoryStore
 def test_merge():
     store = MemoryStore()
 
-    print("Testing deep merge..")
-
     result1 = store.update_public_data("test_convo", {
         "foo": "bar",
         "k2": {"sk3": 15, "sk4": None},
@@ -38,18 +36,22 @@ def test_public_and_private():
     store = MemoryStore()
 
     public = store.update_public_data("test_convo", {
-        "foo": "bar"
+        "foo": "bar",
+        "k2": {"sk3": 15, "sk4": None}
     })
 
     private = store.update_private_data("test_convo", {
-        "phone": "11198882"
+        "phone": "11198882",
+        "jwt": "token"
     })
 
     expected_public = {
-        "foo": "bar"
+        "foo": "bar",
+        "k2": {"sk3": 15, "sk4": None}
     }
     expected_private = {
-        "phone": "11198882"
+        "phone": "11198882",
+        "jwt": "token"
     }
 
     get_public = store.get_public_data("test_convo")
@@ -57,3 +59,25 @@ def test_public_and_private():
 
     assert get_public == expected_public
     assert get_private == expected_private
+
+def test_delete():
+    store = MemoryStore()
+
+    store.update_public_data("test_convo", {
+        "foo": "bar",
+        "k2": {"sk3": 15, "sk4": None},
+        "k3": [1, 2, 3, "foo"]
+    })
+
+    store.update_private_data("test_convo", {
+        "phone": "11198882",
+        "jwt": "token"
+    })
+
+    assert store.delete_public_data("test_convo") == True
+    assert store.get_public_data("test_convo") == {}
+    assert store.delete_public_data("random") == False
+
+    assert store.delete_private_data("test_convo") == True
+    assert store.get_private_data("test_convo") == {}
+    assert store.delete_private_data("random") == False

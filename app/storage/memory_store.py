@@ -32,7 +32,7 @@ class MemoryStore:
         return result
 
     def update_public_data(self, convo_id: str, new_data: dict) -> dict:
-        # Update public data using recusive merge
+        # Update public data using recursive merge
         self._check_convo_exists(convo_id)
 
         current_data = self.conversations[convo_id]["public"]
