@@ -49,16 +49,7 @@ You can use http://localhost:8000/healthcheck to check everything is running as 
 ## Usage Example
 ### Store public data
 
-`curl -X POST "http://localhost:8000/v1/conversations/conv123/public-data" \
-  -H "Content-Type: application/json" \
-  -d '{
-	"foo":"bar",
-	"k2": {
-		"sk3":15,
-		"sk4": null
-	},
-	"k3": [1,2,3,"foo"]
-}'`
+`curl -X POST "http://localhost:8000/v1/conversations/conv123/public-data" -H "Content-Type: application/json" -d '{"foo":"bar","k2":{"sk3":15,"sk4":null},"k3":[1,2,3,"foo"]}'`
 
 ### Get public data
 
@@ -66,13 +57,45 @@ You can use http://localhost:8000/healthcheck to check everything is running as 
 
 ### Update public data
 
-`curl -X POST "http://localhost:8000/v1/conversations/conv123/public-data" \
-  -H "Content-Type: application/json" \
-  -d '{
-	"k2": {
-		"sk4": "val4",
-		"sk5": 42
-	},
-	"k3": null,
-	"k10": "val10"
-}'`
+`curl -X POST "http://localhost:8000/v1/conversations/conv123/public-data" -H "Content-Type: application/json" -d '{"foo":"bar","k2":{"sk4":"val4","sk5":42},"k3":null,"k10":"val10"}'`
+
+### Delete public data
+
+`curl -X DELETE "http://localhost:8000/v1/conversations/conv123/public-data"`
+
+## Testing
+A test suite is available that runs comprehensive tests covering storage logic and API endpoints.
+
+### Run all tests
+`pytest`
+
+### Run with verbose output
+`pytest -v`
+
+### Run specific suite of tests
+`pytest tests/test_memory.py`
+
+`pytest tests/test_api.py`
+
+## Project Structure
+```
+memory-service/
+├── app/
+│   ├── __init__.py
+│   ├── main.py                 # FastAPI application entry point
+│   ├── models/
+│   │   ├── __init__.py
+│   │   └── data_models.py      # Pydantic data models
+│   ├── storage/
+│   │   ├── __init__.py
+│   │   └── memory_store.py     # In-memory storage with deep merge
+│   └── routers/
+│       ├── __init__.py
+│       └── conversation.py     # API endpoints
+├── tests/
+│   ├── __init__.py
+│   ├── test_memory_store.py    # Storage layer tests
+│   └── test_api.py             # API endpoint tests
+├── requirements.txt
+└── README.md
+```
