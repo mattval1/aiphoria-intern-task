@@ -18,7 +18,7 @@ async def get_public_data(convo_id: str, aplm_correlation_id: Optional[str] = He
 
 @router.post("/v1/conversations/{conversation_id}/public-data")
 async def update_public_data(convo_id: str, data: DataRequest, aplm_correlation_id: Optional[str] = Header(None)):
-    merged_data = store.update_public_data(convo_id, data)
+    merged_data = store.update_public_data(convo_id, data.data)
 
     return DataResponse(convo_id=convo_id, data=merged_data)
 
@@ -43,7 +43,7 @@ async def get_private_data(convo_id: str, aplm_correlation_id: Optional[str] = H
 
 @router.post("/v1/conversations/{conversation_id}/private-data")
 async def update_private_data(convo_id: str, data: DataRequest, aplm_correlation_id: Optional[str] = Header(None)):
-    merged_data = store.update_private_data(convo_id, data)
+    merged_data = store.update_private_data(convo_id, data.data)
 
     return DataResponse(convo_id=convo_id, data=merged_data)
 

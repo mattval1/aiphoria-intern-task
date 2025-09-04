@@ -5,7 +5,7 @@ class DataRequest(BaseModel):
     data: Dict[str, Any]
 
 class DataResponse(BaseModel):
-    conversation_id: str
+    convo_id: str
     data: Dict[str, Any]
 
 
