@@ -62,27 +62,3 @@ class MemoryStore:
         self.conversations[convo_id]["private"] = {}
         return True
 
-# Temporary test
-'''
-if __name__ == "__main__":
-    store = MemoryStore()
-
-    print("Testing deep merge..")
-
-    result1 = store.update_public_data("test_convo", {
-        "foo": "bar",
-        "k2": {"sk3": 15, "sk4": None},
-        "k3": [1, 2, 3, "foo"]
-    })
-    print("1st update: ", result1)
-
-    result2 = store.update_public_data("test_convo", {
-        "k2": {"sk4": "val4", "sk5": 42},
-        "k3": None,
-        "k10": "val10"
-    })
-    print("2nd update: ", result2)
-
-    data = store.get_public_data("test_convo")
-    print("Get public data:", data)
-'''
