@@ -48,3 +48,31 @@ You can use http://localhost:8000/healthcheck to check everything is running as 
 
 ## Usage Example
 ### Store public data
+
+`curl -X POST "http://localhost:8000/v1/conversations/conv123/public-data" \
+  -H "Content-Type: application/json" \
+  -d '{
+	"foo":"bar",
+	"k2": {
+		"sk3":15,
+		"sk4": null
+	},
+	"k3": [1,2,3,"foo"]
+}'`
+
+### Get public data
+
+`curl -X GET "http://localhost:8000/v1/conversations/conv123/public-data"`
+
+### Update public data
+
+`curl -X POST "http://localhost:8000/v1/conversations/conv123/public-data" \
+  -H "Content-Type: application/json" \
+  -d '{
+	"k2": {
+		"sk4": "val4",
+		"sk5": 42
+	},
+	"k3": null,
+	"k10": "val10"
+}'`
