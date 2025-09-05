@@ -1,6 +1,5 @@
 import pytest
 from fastapi.testclient import TestClient
-from pygments.lexers import data
 
 from app.main import app
 
