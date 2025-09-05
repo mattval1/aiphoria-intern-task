@@ -25,7 +25,7 @@ A RESTful HTTP API for managing conversation context data
 ### Installation
 1. Clone GitHub repository
 
-    ` git clone URL `
+    ` git clone https://github.com/mattval1/aiphoria-intern-task.git `
 2. Create virtual environment
 
    `python -m venv venv`
