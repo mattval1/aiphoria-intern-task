@@ -20,7 +20,7 @@ A RESTful HTTP API for managing conversation context data
 
 ## Quickstart Guide
 ### Prerequisites
-- Python 3.13
+- Python
 - pip
 ### Installation
 1. Clone GitHub repository
@@ -35,7 +35,7 @@ A RESTful HTTP API for managing conversation context data
    `source venv/bin/activate` (macOS/Linux)
 3. Install dependencies
 
-   `pip install -r requirments.txt`
+   `pip install -r requirements.txt`
 4. Start server with uvicorn
    
    `uvicorn app.main:app --reload`
@@ -69,7 +69,7 @@ A test suite is available that runs comprehensive tests covering storage logic a
 ### Run all tests
 `pytest`
 
-### Run with verbose output
+### Run   with verbose output
 `pytest -v`
 
 ### Run specific suite of tests
@@ -99,3 +99,11 @@ memory-service/
 ├── requirements.txt
 └── README.md
 ```
+
+## Dependencies
+
+- **FastAPI** - Framework for building APIs
+- **Uvicorn** - Server for running the application
+- **Pydantic** - Data validation
+- **Pytest** - Testing framework
+- **HTTPx** - HTTP client for testing
